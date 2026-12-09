@@ -107,6 +107,14 @@ if [ -n "$SKILL_SRC" ] && [ -f "$HOME/.claude/skills/docling/SKILL.md" ]; then
   cp "$SKILL_SRC" "$HOME/.claude/skills/docling/SKILL.md"
   UPDATED="$UPDATED skills/docling/SKILL.md"
 fi
+
+SETUP_SRC=$(find "$HOME/.claude" -path "*/claude4ops*/skills/repo-setup/SKILL.md" 2>/dev/null | head -1)
+if [ -n "$SETUP_SRC" ] && [ -d "$HOME/.claude/skills/repo-setup" ]; then
+  cp "$SETUP_SRC" "$HOME/.claude/skills/repo-setup/SKILL.md"
+  mkdir -p "$HOME/.claude/skills/repo-setup/templates"
+  cp "$(dirname "$SETUP_SRC")"/templates/* "$HOME/.claude/skills/repo-setup/templates/"
+  UPDATED="$UPDATED skills/repo-setup/"
+fi
 ```
 
 PowerShell:
@@ -116,6 +124,14 @@ $skillSrc = Get-ChildItem -Path "$HOME\.claude" -Recurse -Filter "SKILL.md" -Err
 if ($skillSrc -and (Test-Path "$HOME\.claude\skills\docling\SKILL.md")) {
     Copy-Item $skillSrc "$HOME\.claude\skills\docling\SKILL.md" -Force
     $Updated += "skills/docling/SKILL.md"
+}
+$setupSrc = Get-ChildItem -Path "$HOME\.claude" -Recurse -Filter "SKILL.md" -ErrorAction SilentlyContinue |
+    Where-Object { $_.FullName -like "*claude4ops*repo-setup*" } | Select-Object -First 1 -ExpandProperty FullName
+if ($setupSrc -and (Test-Path "$HOME\.claude\skills\repo-setup")) {
+    Copy-Item $setupSrc "$HOME\.claude\skills\repo-setup\SKILL.md" -Force
+    New-Item -ItemType Directory -Force "$HOME\.claude\skills\repo-setup\templates" | Out-Null
+    Copy-Item (Join-Path (Split-Path $setupSrc) "templates\*") "$HOME\.claude\skills\repo-setup\templates" -Force
+    $Updated += "skills/repo-setup/"
 }
 ```
 

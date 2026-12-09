@@ -111,7 +111,7 @@ If user selected `"All"`, skip second call and mark all 7 selected.
 - question: `"Which additional components do you want to install?"`
 - multiSelect: `true`
 - options:
-  - label: `"Skills"`, description: `"docling — PDF/DOCX/image → Markdown"`
+  - label: `"Skills"`, description: `"docling — PDF/DOCX/image → Markdown; convert; repo-setup — graphify + pre-commit repo setup"`
   - label: `"Rules"`, description: `"git workflow rules"`
   - label: `"Optimization"`, description: `"RTK token proxy + Caveman mode plugin"`
   - label: `"Plugins"`, description: `"context7, playwright, superpowers, frontend-design"`
@@ -431,6 +431,7 @@ Merge each selected MCP config into `$BASE/settings.json` using `jq -s '.[0] * .
 ```bash
 mkdir -p "$BASE/skills/docling"
 mkdir -p "$BASE/skills/convert"
+mkdir -p "$BASE/skills/repo-setup/templates"
 ```
 
 Write the docling skill. Copy from plugin source — fail clearly if not found:
@@ -453,6 +454,18 @@ if [ -z "$PLUGIN_CONVERT" ]; then
   exit 1
 fi
 cp "$PLUGIN_CONVERT" "$BASE/skills/convert/SKILL.md"
+```
+
+Write the repo-setup skill (SKILL.md plus its `templates/`). Copy from plugin source — fail clearly if not found:
+
+```bash
+PLUGIN_SETUP=$(find "$HOME/.claude" -path "*/claude4ops*/skills/repo-setup/SKILL.md" 2>/dev/null | head -1)
+if [ -z "$PLUGIN_SETUP" ]; then
+  echo "ERROR: claude4ops plugin source not found. Reinstall: claude plugin install claude4ops"
+  exit 1
+fi
+cp "$PLUGIN_SETUP" "$BASE/skills/repo-setup/SKILL.md"
+cp "$(dirname "$PLUGIN_SETUP")"/templates/* "$BASE/skills/repo-setup/templates/"
 ```
 
 ---
@@ -644,6 +657,7 @@ Installed:
   ✓ MCP       → aws, kubernetes, github
   ✓ Skills    → docling  ($BASE/skills/docling/)
   ✓ Skills    → convert  ($BASE/skills/convert/)
+  ✓ Skills    → repo-setup  ($BASE/skills/repo-setup/)
   ✓ Rules        → git.md   ($BASE/rules/)
   ✓ Optimization → RTK (~/.local/bin/rtk), Caveman plugin
   ✓ Plugins      → context7, playwright, superpowers, frontend-design
