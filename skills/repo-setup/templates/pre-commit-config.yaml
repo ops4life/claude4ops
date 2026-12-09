@@ -6,9 +6,15 @@ repos:
         name: refresh graphify knowledge graph
         # AST-only rebuild (no API cost) whenever anything outside
         # graphify-out/ is staged.
+        # Installs graphify on first use (uv, then pipx, then pip --user).
         entry: >-
           sh -c 'git diff --cached --name-only
           | grep -qv "^graphify-out/" || exit 0;
+          command -v graphify >/dev/null
+          || uv tool install graphifyy
+          || pipx install graphifyy
+          || pip install --user graphifyy
+          || exit 1;
           graphify update . >/dev/null && git add graphify-out'
         language: system
         always_run: true

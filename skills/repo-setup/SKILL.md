@@ -9,7 +9,8 @@ Apply the standard graphify + pre-commit setup to one repo. Reference
 implementations: `/opt/nguoihaydoc`, `/opt/nguoihayviet`, `/opt/phathocphothong`.
 
 Templates live beside this file: `templates/pre-commit-config.yaml`,
-`templates/yamllint`, `templates/editorconfig`, `templates/pre-commit-ci.yaml`.
+`templates/yamllint`, `templates/editorconfig`, `templates/pre-commit-ci.yaml`,
+`templates/pre-commit-autoupdate.yaml`.
 
 ## 0. Inspect first
 
@@ -26,6 +27,24 @@ find . -path ./.git -prune -o -type f -size +1M -print
 - Find secrets and big/binary dirs (`.env`, `*-password`, media, `*.phar`,
   `*.ndjson`, vendored bundles). Secrets must already be gitignored.
 - Existing tests (`node --test`, pytest) become a local `*-tests` hook.
+
+## 0b. Ensure tools are installed
+
+Install what is missing before touching the repo; never ask the user to do it.
+
+```bash
+command -v uv >/dev/null || command -v pipx >/dev/null || true
+command -v pre-commit >/dev/null || pipx install pre-commit \
+  || uv tool install pre-commit || pip install --user pre-commit
+command -v graphify >/dev/null || uv tool install graphifyy \
+  || pipx install graphifyy || pip install --user graphifyy
+```
+
+- Add `~/.local/bin` to `PATH` for the session if the tool lands there.
+- Tests need their runtime (`node`, `python3 -m pytest`); report if absent.
+- gitleaks, markdownlint and yamllint need no install: pre-commit builds
+  them. The `graphify-update` hook also installs graphify itself when
+  missing (uv, then pipx, then pip), so a fresh clone commits cleanly.
 
 ## 1. graphify
 
@@ -106,9 +125,10 @@ find . -path ./.git -prune -o -type f -size +1M -print
   Uses plain `pull_request` on GitHub-hosted runners. Never use
   `pull_request_target` with a PR's own `.pre-commit-config.yaml` on a
   self-hosted runner: it executes untrusted code with secrets.
-- Keep hook versions fresh: a scheduled workflow running
-  `pre-commit autoupdate` and opening a PR (peter-evans/create-pull-request),
-  or run `pre-commit autoupdate` by hand now and then.
+- Keep hook versions fresh: `cp templates/pre-commit-autoupdate.yaml
+  <repo>/.github/workflows/pre-commit-autoupdate.yaml` (weekly
+  `pre-commit autoupdate`, opens a PR), or run `pre-commit autoupdate` by
+  hand now and then. Offer it by default; it is cheap and keeps pins current.
 - `.gitleaks.toml` only when gitleaks reports real false positives:
   allowlist the specific paths or regexes, never whole directories of code.
 - Dated graphify snapshots that were already committed: add
