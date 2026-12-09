@@ -1,0 +1,53 @@
+---
+repos:
+  - repo: local
+    hooks:
+      - id: graphify-update
+        name: refresh graphify knowledge graph
+        # AST-only rebuild (no API cost) whenever anything outside
+        # graphify-out/ is staged.
+        entry: >-
+          sh -c 'git diff --cached --name-only
+          | grep -qv "^graphify-out/" || exit 0;
+          graphify update . >/dev/null && git add graphify-out'
+        language: system
+        always_run: true
+        pass_filenames: false
+        stages: [pre-commit]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^(graphify-out/|data/)
+      - id: end-of-file-fixer
+        exclude: ^(graphify-out/|data/)
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=5000]
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        exclude: ^(graphify-out/|data/)
+      - id: check-case-conflict
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.1
+    hooks:
+      - id: markdownlint
+        args: [--fix, --disable, MD013]
+        exclude: ^graphify-out/
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [--format, parsable]
