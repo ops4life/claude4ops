@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.22.1](https://github.com/ops4life/claude4ops/compare/v1.22.0...v1.22.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **pages:** add dedicated square SVG favicon ([19fd261](https://github.com/ops4life/claude4ops/commit/19fd2617834a76611809e118c447d52d7160b824))
+
 # [1.22.0](https://github.com/ops4life/claude4ops/compare/v1.21.0...v1.22.0) (2026-12-09)
 
 
