@@ -9,7 +9,7 @@ Apply the standard graphify + pre-commit setup to one repo. Reference
 implementations: `/opt/nguoihaydoc`, `/opt/nguoihayviet`, `/opt/phathocphothong`.
 
 Templates live beside this file: `templates/pre-commit-config.yaml`,
-`templates/yamllint`.
+`templates/yamllint`, `templates/editorconfig`, `templates/pre-commit-ci.yaml`.
 
 ## 0. Inspect first
 
@@ -49,8 +49,28 @@ find . -path ./.git -prune -o -type f -size +1M -print
 3. `graphify update .` (AST-only, no API cost, code only). Docs/images need
    `/graphify --update`; say so in the report. Use the full `/graphify`
    pipeline only if the user wants docs in the graph.
-4. `graphify claude install`: writes the `## graphify` section to `CLAUDE.md`
-   and `hook-guard` hooks to `.claude/settings.json`.
+4. `grep -qs 'graphify hook-guard' .claude/settings.json || graphify claude install`:
+   writes the `## graphify` section to `CLAUDE.md` and `hook-guard` hooks to
+   `.claude/settings.json`. The installer re-serializes `settings.json` on
+   every run and dirties the tree, so run it only when the hook is missing.
+   Do NOT run `graphify hook install`: its post-commit/checkout/merge/rewrite
+   hooks launch detached rebuilds that dirty `graphify-out/` and block
+   `git rebase`. The pre-commit hook below is the only refresh.
+5. Rebase conflicts: the hook rewrites `graph.json` on every commit, so
+   rebases conflict in `graphify-out/`. Add the merge driver (keep the
+   replayed commit's rebuild):
+
+   ```bash
+   printf '\ngraphify-out/** merge=graphify-regen\n' >> .gitattributes
+   git config merge.graphify-regen.name "graphify generated files: keep replayed commit"
+   git config merge.graphify-regen.driver 'cp %B %A'
+   ```
+
+   The `git config` part is per clone (not committed): re-run it in every
+   fresh clone, or put it in the repo's provisioning script.
+6. Other agents (only if the user uses them): `graphify cursor install`,
+   `graphify gemini install`, `graphify copilot install`, `graphify vscode
+   install`. Guard `gemini install` like step 4 (`.gemini/settings.json`).
 
 ## 2. pre-commit
 
@@ -65,10 +85,36 @@ find . -path ./.git -prune -o -type f -size +1M -print
 3. `pre-commit install`, then `pre-commit run --all-files`. Fixers modify
    files on the first run; rerun until clean. Fix real findings. Never
    `--no-verify`.
-4. yamllint line-length at 80 flags CI files: the copied `.yamllint` (120,
+4. Hook order matters: put hooks that generate or modify files
+   (`graphify-update`, sitemaps, lockfile/submodule bumps) in the first
+   `repo: local` block, before the formatters, so the formatters see final
+   content and a second commit pass is not needed.
+5. Slow hooks (checkov, tflint with `--init`, anything that builds an
+   environment) go on `stages: [manual]` and run explicitly in CI;
+   pre-commit builds every selected hook's environment before applying
+   `files:`.
+6. yamllint line-length at 80 flags CI files: the copied `.yamllint` (120,
    warnings) is the fix, not reflowing workflows.
 
-## 3. Commit (never AI attribution lines)
+## 3. Optional extras (offer; add only when asked or clearly useful)
+
+- `.editorconfig`: `cp templates/editorconfig <repo>/.editorconfig`.
+- `.gitattributes` line endings: `* text=auto eol=lf`, plus `*.sh eol=lf`
+  (and `*.bat`/`*.cmd` `eol=crlf` only if Windows scripts exist). Matches
+  the `mixed-line-ending --fix=lf` hook.
+- PR CI: `cp templates/pre-commit-ci.yaml <repo>/.github/workflows/pre-commit-ci.yaml`.
+  Uses plain `pull_request` on GitHub-hosted runners. Never use
+  `pull_request_target` with a PR's own `.pre-commit-config.yaml` on a
+  self-hosted runner: it executes untrusted code with secrets.
+- Keep hook versions fresh: a scheduled workflow running
+  `pre-commit autoupdate` and opening a PR (peter-evans/create-pull-request),
+  or run `pre-commit autoupdate` by hand now and then.
+- `.gitleaks.toml` only when gitleaks reports real false positives:
+  allowlist the specific paths or regexes, never whole directories of code.
+- Dated graphify snapshots that were already committed: add
+  `exclude: ^graphify-out/\d{4}-\d{2}-\d{2}/` to `check-added-large-files`.
+
+## 4. Commit (never AI attribution lines)
 
 ```bash
 git add .gitignore CLAUDE.md .claude .graphifyignore .pre-commit-config.yaml \
