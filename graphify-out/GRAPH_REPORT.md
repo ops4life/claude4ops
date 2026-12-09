@@ -1,17 +1,17 @@
 # Graph Report - claude4ops  (2026-12-09)
 
 ## Corpus Check
-- 67 files · ~40,091 words
+- 69 files · ~45,215 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 6 file(s) not represented in the graph (top: (none) 6)
+- Unclassified: 8 file(s) not represented in the graph (top: (none) 7, .css 1)
 
 ## Summary
-- 723 nodes · 694 edges · 72 communities (50 shown, 22 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
+- 752 nodes · 721 edges · 73 communities (51 shown, 22 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5df1241e`
+- Built from commit: `9a5235d8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -67,12 +67,11 @@
 - [1.9.0](https://github.com/ops4life/claude4ops/compare/v1.8.0...v1.9.0) (2026-05-20)
 - Superpowers Workflow
 - make_bar
-- [1.11.0](https://github.com/ops4life/claude4ops/compare/v1.10.0...v1.11.0) (2026-06-05)
+- pages.yaml
 - [1.13.0](https://github.com/ops4life/claude4ops/compare/v1.12.0...v1.13.0) (2026-06-05)
 - [1.19.0](https://github.com/ops4life/claude4ops/compare/v1.18.0...v1.19.0) (2026-11-23)
 - [1.21.0](https://github.com/ops4life/claude4ops/compare/v1.20.0...v1.21.0) (2026-12-09)
-- [1.2.0](https://github.com/ops4life/claude4ops/compare/v1.1.0...v1.2.0) (2026-05-20)
-- [1.4.0](https://github.com/ops4life/claude4ops/compare/v1.3.0...v1.4.0) (2026-05-20)
+- [1.10.0](https://github.com/ops4life/claude4ops/compare/v1.9.0...v1.10.0) (2026-06-05)
 - [1.6.0](https://github.com/ops4life/claude4ops/compare/v1.5.0...v1.6.0) (2026-05-20)
 - [1.7.0](https://github.com/ops4life/claude4ops/compare/v1.6.0...v1.7.0) (2026-05-20)
 - hello.md
@@ -83,6 +82,7 @@
 - slack-notify.sh script
 - validate-commands.sh
 - with
+- [1.18.0](https://github.com/ops4life/claude4ops/compare/v1.17.0...v1.18.0) (2026-11-23)
 
 ## God Nodes (most connected - your core abstractions)
 1. `Validation Workflow` - 11 edges
@@ -102,7 +102,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (72 total, 22 thin omitted)
+## Communities (73 total, 22 thin omitted)
 
 ### Community 0 - "with"
 Cohesion: 0.07
@@ -177,8 +177,8 @@ Cohesion: 0.13
 Nodes (14): 1. Pre-Deployment Validation, 2. Deployment Strategy, 3. Execute Deployment, 4. Post-Deployment Validation, 5. Rollback Plan, Best Practices, Commands Reference, Deployment Checklist (+6 more)
 
 ### Community 18 - "CHANGELOG.md"
-Cohesion: 0.14
-Nodes (13): [1.10.0](https://github.com/ops4life/claude4ops/compare/v1.9.0...v1.10.0) (2026-06-05), [1.17.0](https://github.com/ops4life/claude4ops/compare/v1.16.0...v1.17.0) (2026-11-23), [1.18.0](https://github.com/ops4life/claude4ops/compare/v1.17.0...v1.18.0) (2026-11-23), [1.1.0](https://github.com/ops4life/claude4ops/compare/v1.0.0...v1.1.0) (2026-05-20), [1.3.0](https://github.com/ops4life/claude4ops/compare/v1.2.0...v1.3.0) (2026-05-20), [1.5.0](https://github.com/ops4life/claude4ops/compare/v1.4.0...v1.5.0) (2026-05-20), Changelog, Features (+5 more)
+Cohesion: 0.12
+Nodes (15): [1.11.0](https://github.com/ops4life/claude4ops/compare/v1.10.0...v1.11.0) (2026-06-05), [1.17.0](https://github.com/ops4life/claude4ops/compare/v1.16.0...v1.17.0) (2026-11-23), [1.1.0](https://github.com/ops4life/claude4ops/compare/v1.0.0...v1.1.0) (2026-05-20), [1.2.0](https://github.com/ops4life/claude4ops/compare/v1.1.0...v1.2.0) (2026-05-20), [1.3.0](https://github.com/ops4life/claude4ops/compare/v1.2.0...v1.3.0) (2026-05-20), [1.4.0](https://github.com/ops4life/claude4ops/compare/v1.3.0...v1.4.0) (2026-05-20), [1.5.0](https://github.com/ops4life/claude4ops/compare/v1.4.0...v1.5.0) (2026-05-20), Changelog (+7 more)
 
 ### Community 19 - "Key Features"
 Cohesion: 0.14
@@ -300,6 +300,10 @@ Nodes (3): 1.0.0 (2025-11-09), Bug Fixes, Features
 Cohesion: 0.67
 Nodes (3): [1.9.0](https://github.com/ops4life/claude4ops/compare/v1.8.0...v1.9.0) (2026-05-20), Bug Fixes, Features
 
+### Community 51 - "pages.yaml"
+Cohesion: 0.08
+Nodes (25): concurrency, cancel-in-progress, group, environment, runs-on, steps, name, url (+17 more)
+
 ### Community 71 - "with"
 Cohesion: 0.09
 Nodes (21): runs-on, steps, jobs, autoupdate, name, on, schedule, workflow_dispatch (+13 more)
@@ -311,11 +315,11 @@ Nodes (21): runs-on, steps, jobs, autoupdate, name, on, schedule, workflow_dispa
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Release Process` connect `Release Process` to `Contributing to claude4ops`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `with` be split into smaller, more focused modules?**
   _Cohesion score 0.06970128022759602 - nodes in this community are weakly interconnected._
 - **Why does `claude4ops — DevOps Superpowers for Everyone` connect `claude4ops — DevOps Superpowers for Everyone` to `Contributing to claude4ops`?**
-  _High betweenness centrality (0.004) - this node is a cross-community bridge._
+  _High betweenness centrality (0.003) - this node is a cross-community bridge._
 - **Should `with` be split into smaller, more focused modules?**
   _Cohesion score 0.07407407407407407 - nodes in this community are weakly interconnected._
 - **Should `dependabot-auto-merge.yml` be split into smaller, more focused modules?**

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>claude4ops — DevOps Superpowers for Everyone</title>
+  <meta name="description" content="Production-ready DevOps superpowers for Claude Code. Guided workflows for Kubernetes, Terraform, CI/CD, SLOs, and incident response — with token optimization built in.">
+  <meta property="og:title" content="claude4ops — DevOps Superpowers for Everyone">
+  <meta property="og:description" content="Guided workflows for Kubernetes, Terraform, CI/CD, SLOs, and incident response on Linux, macOS, and Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ops4life.github.io/claude4ops/">
+  <link rel="icon" type="image/svg+xml" href="./assets/banner.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="claude4ops home">
+        <span class="brand-mark" aria-hidden="true">✱</span>
+        <span class="brand-name">claude4ops</span>
+        <span class="version-pill">v1.21.0</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#features">Why</a>
+        <a href="#install">Install</a>
+        <a href="#commands">Commands</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#platforms">Platforms</a>
+        <a class="nav-cta" href="https://github.com/ops4life/claude4ops" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Claude Code Plugin · MIT Licensed</div>
+          <h1>DevOps Superpowers <span class="accent">for Everyone</span></h1>
+          <p class="lead">
+            Skip the RTFM loop and ship safely. Production-tested, guided workflows for
+            <strong>Kubernetes</strong>, <strong>Terraform</strong>, <strong>CI/CD</strong>,
+            <strong>Observability</strong>, and <strong>Incident Response</strong> — with
+            token optimization built in.
+          </p>
+
+          <div class="badge-row" aria-label="Supported platforms and license">
+            <span class="badge">Linux</span>
+            <span class="badge">macOS</span>
+            <span class="badge">Windows (pwsh / WSL2)</span>
+            <span class="badge">AWS · GCP · Azure</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Quick Install</a>
+            <a class="btn btn-secondary" href="#commands">Explore Commands</a>
+          </div>
+        </div>
+
+        <div class="hero-terminal" aria-label="Quick install terminal preview">
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="terminal-title">claude-code</span>
+              <button class="copy-btn" type="button" data-copy="/plugin marketplace add ops4life/claude4ops&#10;/plugin install claude4ops&#10;/claude4ops:install">Copy</button>
+            </div>
+            <pre class="terminal-body"><code><span class="t-muted"># 1. Add the marketplace</span>
+<span class="t-prompt">&gt;</span> /plugin marketplace add ops4life/claude4ops
+
+<span class="t-muted"># 2. Install the plugin</span>
+<span class="t-prompt">&gt;</span> /plugin install claude4ops
+
+<span class="t-muted"># 3. Configure hooks, MCP, skills &amp; optimization</span>
+<span class="t-prompt">&gt;</span> /claude4ops:install</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="container banner-wrap">
+        <img class="banner-img" src="./assets/banner.svg" alt="claude4ops — DevOps Superpowers for Everyone banner" width="1200" height="400">
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why claude4ops?</h2>
+          <p>DevOps workflows are repetitive, error-prone, and hard to get right. claude4ops brings structured procedures directly into Claude Code.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Kubernetes</h3>
+            <p>Deploy, validate manifests for syntax and security, and debug pods, services, and networking without memorizing <code>kubectl</code> flags.</p>
+          </article>
+          <article class="card">
+            <h3>Terraform</h3>
+            <p>Review plans for risk and cost impact before <code>apply</code>, with state backup, rollback procedures, and multi-cloud right-sizing.</p>
+          </article>
+          <article class="card">
+            <h3>CI/CD</h3>
+            <p>Generate GitHub Actions, GitLab, or Jenkins pipelines, design blue/green or canary rollouts, and ship features end-to-end.</p>
+          </article>
+          <article class="card">
+            <h3>Observability</h3>
+            <p>Define SLOs and SLIs with error budgets and create burn-rate monitoring alerts complete with runbook links.</p>
+          </article>
+          <article class="card">
+            <h3>Incident Response</h3>
+            <p>Run blameless postmortems with structured timelines, root cause analysis, and tracked action items.</p>
+          </article>
+          <article class="card">
+            <h3>Token Optimization</h3>
+            <p>Built-in RTK shell proxy (60–90% token savings) and Caveman compressed mode (~75% savings) keep sessions fast and lean.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Installation</h2>
+          <p>Install via the Claude Code plugin marketplace or clone locally for development.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-card">
+            <div class="install-card-head">
+              <h3>Quick Install (Recommended)</h3>
+              <button class="copy-btn" type="button" data-copy="/plugin marketplace add ops4life/claude4ops&#10;/plugin install claude4ops">Copy</button>
+            </div>
+            <pre><code>/plugin marketplace add ops4life/claude4ops
+/plugin install claude4ops</code></pre>
+            <p class="install-note">Then run <code>/claude4ops:install</code> to choose user (<code>~/.claude/</code>) or project (<code>.claude/</code>) scope.</p>
+          </div>
+
+          <div class="install-card">
+            <div class="install-card-head">
+              <h3>From Local Source</h3>
+              <button class="copy-btn" type="button" data-copy="git clone https://github.com/ops4life/claude4ops.git">Copy</button>
+            </div>
+            <pre><code>git clone https://github.com/ops4life/claude4ops.git
+# In Claude Code:
+# /plugin marketplace add /absolute/path/to/claude4ops
+# /plugin install claude4ops</code></pre>
+            <p class="install-note">Prerequisite: <code>jq</code> (optional on Windows PowerShell, which falls back to built-in JSON).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Commands</h2>
+          <p>All commands follow the namespace <code>/claude4ops:&lt;category&gt;:&lt;command&gt;</code>.</p>
+        </div>
+
+        <div class="command-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter commands by category">
+            <button class="filter-btn is-active" type="button" data-category="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-category="k8s" aria-pressed="false">Kubernetes</button>
+            <button class="filter-btn" type="button" data-category="terraform" aria-pressed="false">Terraform</button>
+            <button class="filter-btn" type="button" data-category="cicd" aria-pressed="false">CI/CD</button>
+            <button class="filter-btn" type="button" data-category="observability" aria-pressed="false">Observability</button>
+            <button class="filter-btn" type="button" data-category="incident" aria-pressed="false">Incident</button>
+            <button class="filter-btn" type="button" data-category="setup" aria-pressed="false">Install &amp; Setup</button>
+          </div>
+
+          <label class="search-box" aria-label="Search commands">
+            <input id="command-search" type="search" placeholder="Filter commands (e.g. deploy, cost, slo)..." autocomplete="off">
+          </label>
+        </div>
+
+        <p id="command-count" class="command-count" aria-live="polite">Showing 17 commands</p>
+
+        <div id="command-list" class="command-grid">
+          <article class="cmd-card" data-category="k8s">
+            <div class="cmd-top">
+              <span class="cmd-tag">Kubernetes</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:k8s:deploy">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:k8s:deploy</h3>
+            <p>Guided deployment with pre/post validation and rollback.</p>
+          </article>
+
+          <article class="cmd-card" data-category="k8s">
+            <div class="cmd-top">
+              <span class="cmd-tag">Kubernetes</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:k8s:troubleshoot">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:k8s:troubleshoot</h3>
+            <p>Systematic debugging for pods, services, and network issues.</p>
+          </article>
+
+          <article class="cmd-card" data-category="k8s">
+            <div class="cmd-top">
+              <span class="cmd-tag">Kubernetes</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:k8s:manifest-validate">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:k8s:manifest-validate</h3>
+            <p>YAML validation for syntax, security, and best practices.</p>
+          </article>
+
+          <article class="cmd-card" data-category="terraform">
+            <div class="cmd-top">
+              <span class="cmd-tag">Terraform</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:terraform:plan-review">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:terraform:plan-review</h3>
+            <p>Risk, security, and cost analysis of a Terraform plan.</p>
+          </article>
+
+          <article class="cmd-card" data-category="terraform">
+            <div class="cmd-top">
+              <span class="cmd-tag">Terraform</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:terraform:apply">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:terraform:apply</h3>
+            <p>Safe apply with state backup and rollback procedures.</p>
+          </article>
+
+          <article class="cmd-card" data-category="terraform">
+            <div class="cmd-top">
+              <span class="cmd-tag">Terraform</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:terraform:cloud-cost">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:terraform:cloud-cost</h3>
+            <p>Multi-cloud cost analysis and right-sizing recommendations.</p>
+          </article>
+
+          <article class="cmd-card" data-category="cicd">
+            <div class="cmd-top">
+              <span class="cmd-tag">CI/CD</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:cicd:pipeline-new">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:cicd:pipeline-new</h3>
+            <p>Generate production CI/CD pipeline (GitHub Actions, GitLab, Jenkins).</p>
+          </article>
+
+          <article class="cmd-card" data-category="cicd">
+            <div class="cmd-top">
+              <span class="cmd-tag">CI/CD</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:cicd:ship">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:cicd:ship</h3>
+            <p>Full agentic pipeline: lint → test → confirm → commit → push.</p>
+          </article>
+
+          <article class="cmd-card" data-category="cicd">
+            <div class="cmd-top">
+              <span class="cmd-tag">CI/CD</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:cicd:pr-review">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:cicd:pr-review</h3>
+            <p>DevOps-focused review: Terraform, secrets, containers, pipelines.</p>
+          </article>
+
+          <article class="cmd-card" data-category="cicd">
+            <div class="cmd-top">
+              <span class="cmd-tag">CI/CD</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:cicd:deploy-strategy">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:cicd:deploy-strategy</h3>
+            <p>Design blue/green, canary, or rolling deployment strategy.</p>
+          </article>
+
+          <article class="cmd-card" data-category="observability">
+            <div class="cmd-top">
+              <span class="cmd-tag">Observability</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:observability:slo-define">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:observability:slo-define</h3>
+            <p>Define SLOs/SLIs with error budgets and burn-rate alerting.</p>
+          </article>
+
+          <article class="cmd-card" data-category="observability">
+            <div class="cmd-top">
+              <span class="cmd-tag">Observability</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:observability:alert-new">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:observability:alert-new</h3>
+            <p>Create SLO-based monitoring alerts with runbook links.</p>
+          </article>
+
+          <article class="cmd-card" data-category="incident">
+            <div class="cmd-top">
+              <span class="cmd-tag">Incident</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:incident:postmortem">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:incident:postmortem</h3>
+            <p>Blameless postmortem with timeline, RCA, and action items.</p>
+          </article>
+
+          <article class="cmd-card" data-category="setup">
+            <div class="cmd-top">
+              <span class="cmd-tag">Setup</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:install">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:install</h3>
+            <p>Install hooks, skills, rules, settings, plugins, and token optimization tools.</p>
+          </article>
+
+          <article class="cmd-card" data-category="setup">
+            <div class="cmd-top">
+              <span class="cmd-tag">Setup</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:hooks:mcp-setup">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:hooks:mcp-setup</h3>
+            <p>Configure MCP servers for AWS, Kubernetes, and GitHub.</p>
+          </article>
+
+          <article class="cmd-card" data-category="setup">
+            <div class="cmd-top">
+              <span class="cmd-tag">Setup</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:update">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:update</h3>
+            <p>Update claude4ops plugin and installed configuration components.</p>
+          </article>
+
+          <article class="cmd-card" data-category="setup">
+            <div class="cmd-top">
+              <span class="cmd-tag">Setup</span>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:hello">Copy</button>
+            </div>
+            <h3 class="cmd-name">/claude4ops:hello</h3>
+            <p>Quick smoke-test command to verify plugin installation.</p>
+          </article>
+        </div>
+
+        <p id="no-commands" class="empty-state" hidden>No commands match your filter.</p>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Architecture &amp; Components</h2>
+          <p>Modular hooks, skills, rules, and MCP integrations installed cleanly into user or project scope.</p>
+        </div>
+
+        <div class="diagram-card">
+          <img src="./assets/components.svg" alt="claude4ops architecture and components diagram" loading="lazy">
+        </div>
+
+        <div class="comp-grid">
+          <div class="comp-item">
+            <h3>Safety &amp; Audit Hooks</h3>
+            <p><code>block-prod</code>, <code>auto-lint</code>, <code>audit-bash</code>, and <code>slack-notify</code> implemented in both <code>.sh</code> and <code>.ps1</code>.</p>
+          </div>
+          <div class="comp-item">
+            <h3>Built-in Skills</h3>
+            <p><code>docling</code> (PDF/DOCX/image → Markdown), <code>convert</code> (Claude Code → Gemini/Copilot/Cursor/Codex), and <code>repo-setup</code>.</p>
+          </div>
+          <div class="comp-item">
+            <h3>MCP Servers &amp; Plugins</h3>
+            <p>Guided setup for AWS, Kubernetes, and GitHub MCP servers plus <code>context7</code>, <code>playwright</code>, <code>superpowers</code>, and <code>frontend-design</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflows" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Common Workflows</h2>
+          <p>Chain commands together for end-to-end operational safety.</p>
+        </div>
+
+        <div class="workflow-tabs" role="tablist" aria-label="Common workflows">
+          <button class="wf-tab is-active" type="button" role="tab" aria-selected="true" data-wf="k8s">Deploy to Kubernetes</button>
+          <button class="wf-tab" type="button" role="tab" aria-selected="false" data-wf="tf">Infrastructure Change</button>
+          <button class="wf-tab" type="button" role="tab" aria-selected="false" data-wf="ship">Feature Ship</button>
+          <button class="wf-tab" type="button" role="tab" aria-selected="false" data-wf="setup">First-Time Setup</button>
+        </div>
+
+        <div class="workflow-panel">
+          <div class="wf-pane is-active" data-wf-pane="k8s">
+            <div class="wf-head">
+              <h3>Kubernetes Deployment Flow</h3>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:k8s:manifest-validate&#10;/claude4ops:k8s:deploy&#10;/claude4ops:k8s:troubleshoot">Copy</button>
+            </div>
+            <pre><code>/claude4ops:k8s:manifest-validate  →  /claude4ops:k8s:deploy  →  /claude4ops:k8s:troubleshoot</code></pre>
+          </div>
+
+          <div class="wf-pane" data-wf-pane="tf" hidden>
+            <div class="wf-head">
+              <h3>Terraform Infrastructure Change</h3>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:terraform:plan-review&#10;/claude4ops:terraform:apply&#10;/claude4ops:terraform:cloud-cost">Copy</button>
+            </div>
+            <pre><code>/claude4ops:terraform:plan-review  →  /claude4ops:terraform:apply  →  /claude4ops:terraform:cloud-cost</code></pre>
+          </div>
+
+          <div class="wf-pane" data-wf-pane="ship" hidden>
+            <div class="wf-head">
+              <h3>Agentic Feature Ship</h3>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:cicd:pr-review main&#10;/claude4ops:cicd:ship feat(api): add rate limiting">Copy</button>
+            </div>
+            <pre><code>/claude4ops:cicd:pr-review main  →  work on feature  →  /claude4ops:cicd:ship feat(api): add rate limiting</code></pre>
+          </div>
+
+          <div class="wf-pane" data-wf-pane="setup" hidden>
+            <div class="wf-head">
+              <h3>First-Time Setup (Run Once)</h3>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="/claude4ops:install&#10;/claude4ops:hooks:mcp-setup">Copy</button>
+            </div>
+            <pre><code>/claude4ops:install  # select All or pick components individually
+/claude4ops:hooks:mcp-setup</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Platform Support</h2>
+          <p>Native hook scripts for Unix shells and Windows PowerShell.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Shell</th>
+                <th>Hook Scripts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Linux</td>
+                <td>bash / sh</td>
+                <td><code>.sh</code></td>
+              </tr>
+              <tr>
+                <td>macOS</td>
+                <td>bash / sh</td>
+                <td><code>.sh</code></td>
+              </tr>
+              <tr>
+                <td>Windows</td>
+                <td>PowerShell (<code>pwsh</code>)</td>
+                <td><code>.ps1</code> — invoked via <code>pwsh -NoProfile -File</code></td>
+              </tr>
+              <tr>
+                <td>Windows</td>
+                <td>WSL2 or Git Bash</td>
+                <td><code>.sh</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="platform-note">
+          <strong>Windows one-time setup:</strong> run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> before <code>/claude4ops:install</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>claude4ops</strong> · MIT License · Maintained by <a href="https://github.com/ops4life" target="_blank" rel="noopener noreferrer">ops4life</a></p>
+      <div class="footer-links">
+        <a href="https://github.com/ops4life/claude4ops" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/ops4life/claude4ops/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+        <a href="https://github.com/ops4life/claude4ops/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+        <a href="https://github.com/ops4life/claude4ops/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>Copied to clipboard</div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
