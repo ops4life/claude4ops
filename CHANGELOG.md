@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+# [1.20.0](https://github.com/ops4life/claude4ops/compare/v1.19.1...v1.20.0) (2026-12-09)
+
+
+### Features
+
+* **skills:** add repo-setup skill ([#30](https://github.com/ops4life/claude4ops/issues/30)) ([4a8f242](https://github.com/ops4life/claude4ops/commit/4a8f24258feb530066e9eb77708bc1d8a292c3f3))
+
 ## [1.19.1](https://github.com/ops4life/claude4ops/compare/v1.19.0...v1.19.1) (2026-11-23)
 
 
