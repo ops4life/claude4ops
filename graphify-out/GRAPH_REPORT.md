@@ -1,17 +1,17 @@
 # Graph Report - claude4ops  (2026-12-09)
 
 ## Corpus Check
-- 66 files · ~40,025 words
+- 67 files · ~40,091 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 6)
 
 ## Summary
-- 701 nodes · 673 edges · 71 communities (49 shown, 22 thin omitted)
+- 723 nodes · 694 edges · 72 communities (50 shown, 22 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `617f28c1`
+- Built from commit: `5df1241e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -82,10 +82,11 @@
 - pre-commit.sh
 - slack-notify.sh script
 - validate-commands.sh
+- with
 
 ## God Nodes (most connected - your core abstractions)
-1. `hooks` - 11 edges
-2. `Validation Workflow` - 11 edges
+1. `Validation Workflow` - 11 edges
+2. `hooks` - 11 edges
 3. `Release Process` - 11 edges
 4. `Contributing to claude4ops` - 11 edges
 5. `Postmortem Template` - 10 edges
@@ -101,7 +102,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (71 total, 22 thin omitted)
+## Communities (72 total, 22 thin omitted)
 
 ### Community 0 - "with"
 Cohesion: 0.07
@@ -298,6 +299,10 @@ Nodes (3): 1.0.0 (2025-11-09), Bug Fixes, Features
 ### Community 48 - "[1.9.0](https://github.com/ops4life/claude4ops/compare/v1.8.0...v1.9.0) (2026-05-20)"
 Cohesion: 0.67
 Nodes (3): [1.9.0](https://github.com/ops4life/claude4ops/compare/v1.8.0...v1.9.0) (2026-05-20), Bug Fixes, Features
+
+### Community 71 - "with"
+Cohesion: 0.09
+Nodes (21): runs-on, steps, jobs, autoupdate, name, on, schedule, workflow_dispatch (+13 more)
 
 ## Knowledge Gaps
 - **22 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
