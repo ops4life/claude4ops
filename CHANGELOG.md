@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+# [1.22.0](https://github.com/ops4life/claude4ops/compare/v1.21.0...v1.22.0) (2026-12-09)
+
+
+### Features
+
+* **pages:** add GitHub Pages site and deployment workflow ([4115102](https://github.com/ops4life/claude4ops/commit/41151028fbe12289b203a223335542df81b57ce1))
+
 # [1.21.0](https://github.com/ops4life/claude4ops/compare/v1.20.0...v1.21.0) (2026-12-09)
 
 
