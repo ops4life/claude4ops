@@ -1,0 +1,410 @@
+{
+  ".claude-plugin/marketplace.json": {
+    "mtime": 1796799876.344397,
+    "seen": 1796800106.6601236,
+    "ast_hash": "82571806756e746b0aa8459b51102f84",
+    "semantic_hash": ""
+  },
+  ".claude-plugin/plugin.json": {
+    "mtime": 1796800202.2521224,
+    "seen": 1796800209.9493952,
+    "ast_hash": "1cf440266e5caba61d9a3df38cf70f7b",
+    "semantic_hash": ""
+  },
+  ".github/FUNDING.yml": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601374,
+    "ast_hash": "270562d913ad67b38d43f9e4abeb4ed9",
+    "semantic_hash": ""
+  },
+  ".github/dependabot.yml": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.66014,
+    "ast_hash": "4fbf05ed74f0d3f5b46ddf9249a1b2d3",
+    "semantic_hash": ""
+  },
+  ".github/update-plugin-version.js": {
+    "mtime": 1796799876.3463972,
+    "seen": 1796800106.6601422,
+    "ast_hash": "64c58025c4668fc743cbe5043ce16b0a",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ci.yaml": {
+    "mtime": 1796799876.3463972,
+    "seen": 1796800106.6601434,
+    "ast_hash": "f20ecf305c56970954db39105966ffa7",
+    "semantic_hash": ""
+  },
+  ".github/workflows/dependabot-auto-merge.yml": {
+    "mtime": 1796799876.3463972,
+    "seen": 1796800106.660146,
+    "ast_hash": "139f127d7a6e0bbdf2d928acb11b61d4",
+    "semantic_hash": ""
+  },
+  ".github/workflows/release.yaml": {
+    "mtime": 1796799876.3463972,
+    "seen": 1796800106.6601472,
+    "ast_hash": "6e350e796b46f1842112bc200c5d6026",
+    "semantic_hash": ""
+  },
+  ".pre-commit-config.yaml": {
+    "mtime": 1796800200.0030274,
+    "seen": 1796800209.9494302,
+    "ast_hash": "f9361b6f453765631a0576be94caf055",
+    "semantic_hash": ""
+  },
+  ".releaserc.json": {
+    "mtime": 1796799876.3463972,
+    "seen": 1796800106.6601505,
+    "ast_hash": "070984dff04b569bfe9ad590b0787d11",
+    "semantic_hash": ""
+  },
+  ".vscode/extensions.json": {
+    "mtime": 1796799876.3463972,
+    "seen": 1796800106.6601527,
+    "ast_hash": "bb3912bf1fae95e863073e90d13056b1",
+    "semantic_hash": ""
+  },
+  ".vscode/settings.json": {
+    "mtime": 1796799876.3463972,
+    "seen": 1796800106.6601543,
+    "ast_hash": "b821191a3e584644e2f6452ec00bf6ae",
+    "semantic_hash": ""
+  },
+  "scripts/dev-setup.sh": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601562,
+    "ast_hash": "314cb3f3d93b91e6a310f512d43a8123",
+    "semantic_hash": ""
+  },
+  "scripts/hooks/audit-bash.ps1": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601577,
+    "ast_hash": "72df696cef5affc63686c0c043c510bc",
+    "semantic_hash": ""
+  },
+  "scripts/hooks/audit-bash.sh": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601589,
+    "ast_hash": "abefa279c8c43cae4213c67382f5c54b",
+    "semantic_hash": ""
+  },
+  "scripts/hooks/auto-lint.ps1": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601605,
+    "ast_hash": "aefee773a45831b8abd88bb6f57af033",
+    "semantic_hash": ""
+  },
+  "scripts/hooks/auto-lint.sh": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601617,
+    "ast_hash": "28f3d173576b986b7b87b5441bbdc4cf",
+    "semantic_hash": ""
+  },
+  "scripts/hooks/block-prod.ps1": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601634,
+    "ast_hash": "e208e0e186eec2e68127938f513c1dcf",
+    "semantic_hash": ""
+  },
+  "scripts/hooks/block-prod.sh": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601646,
+    "ast_hash": "e6b0665a1b5554935ac2c79e62b23b50",
+    "semantic_hash": ""
+  },
+  "scripts/hooks/pre-commit.sh": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601658,
+    "ast_hash": "ca289133d5442d954be4c8e1e6cd69c5",
+    "semantic_hash": ""
+  },
+  "scripts/hooks/slack-notify.ps1": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601675,
+    "ast_hash": "70a5d192cb8ca00041d4cead8889653f",
+    "semantic_hash": ""
+  },
+  "scripts/hooks/slack-notify.sh": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601686,
+    "ast_hash": "8f7517e47e81602d1804a4613de0ee01",
+    "semantic_hash": ""
+  },
+  "scripts/statusline-command.ps1": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601706,
+    "ast_hash": "9e2a66c4796d067805f9fb838daa9837",
+    "semantic_hash": ""
+  },
+  "scripts/statusline-command.sh": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6601717,
+    "ast_hash": "ddb1457efd453721d1167322baaba7ed",
+    "semantic_hash": ""
+  },
+  "scripts/test/test-update-plugin-version.js": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.660173,
+    "ast_hash": "bae41e3c3b7a15d4282f0b4180f9673f",
+    "semantic_hash": ""
+  },
+  "scripts/test/validate-commands.sh": {
+    "mtime": 1796799876.3523974,
+    "seen": 1796800106.6601744,
+    "ast_hash": "7ab72195e452a72ce2cb4dedb914b98a",
+    "semantic_hash": ""
+  },
+  "settings.json": {
+    "mtime": 1796799876.3523974,
+    "seen": 1796800106.6601758,
+    "ast_hash": "4aad527dbee22bc1dab18429dd14181b",
+    "semantic_hash": ""
+  },
+  "skills/repo-setup/templates/pre-commit-autoupdate.yaml": {
+    "mtime": 1796799876.3523974,
+    "seen": 1796800106.6601772,
+    "ast_hash": "53de6cb777dc55f29f24c61e8098b550",
+    "semantic_hash": ""
+  },
+  "skills/repo-setup/templates/pre-commit-ci.yaml": {
+    "mtime": 1796799876.3523974,
+    "seen": 1796800106.6601787,
+    "ast_hash": "6d7b12c7b071aca4a6a513ff62af60ef",
+    "semantic_hash": ""
+  },
+  "skills/repo-setup/templates/pre-commit-config.yaml": {
+    "mtime": 1796799876.3523974,
+    "seen": 1796800106.6601799,
+    "ast_hash": "30b5d99af358f59d1a0650a8025e9878",
+    "semantic_hash": ""
+  },
+  ".claude/docs/architecture.md": {
+    "mtime": 1796799876.344397,
+    "seen": 1796800106.6601813,
+    "ast_hash": "8d24fb2d15713b747d4c70e3f72b48e2",
+    "semantic_hash": ""
+  },
+  ".claude/docs/development.md": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601827,
+    "ast_hash": "f1187fda17cac108bf9c41291cf669e3",
+    "semantic_hash": ""
+  },
+  ".claude/docs/overview.md": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601841,
+    "ast_hash": "fdeae3a912ef99d7f2afc690ace07d06",
+    "semantic_hash": ""
+  },
+  ".claude/docs/standards.md": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601856,
+    "ast_hash": "b50bfaabc1bbce94559695d60bf0dd7b",
+    "semantic_hash": ""
+  },
+  ".claude/rules/git.md": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601872,
+    "ast_hash": "a1ca0af482be75995d737f640aa66945",
+    "semantic_hash": ""
+  },
+  ".claude/rules/superpowers.md": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601884,
+    "ast_hash": "9258ed2f440c91c26ed5e99d2d7116f2",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/bug_report.md": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601899,
+    "ast_hash": "06e34fef681323d694cbbd6968a9f98b",
+    "semantic_hash": ""
+  },
+  ".github/ISSUE_TEMPLATE/feature_request.md": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601913,
+    "ast_hash": "1d18cf1ae88e5dbe97b339f545821607",
+    "semantic_hash": ""
+  },
+  ".github/PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601927,
+    "ast_hash": "f16e536d87a727fa0dd69da2ab8c8673",
+    "semantic_hash": ""
+  },
+  ".github/RELEASING.md": {
+    "mtime": 1796799876.345397,
+    "seen": 1796800106.6601942,
+    "ast_hash": "bff8dd6dd3be4c420bdb68c9784b9afe",
+    "semantic_hash": ""
+  },
+  "CHANGELOG.md": {
+    "mtime": 1796799876.3463972,
+    "seen": 1796800106.6601956,
+    "ast_hash": "fd6c423a67a284bc2f1d8a26e7e3b160",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796800106.8550937,
+    "seen": 1796800209.949493,
+    "ast_hash": "9c7c8ccae2c751d675477773ab4744fd",
+    "semantic_hash": ""
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1796799876.347397,
+    "seen": 1796800106.660199,
+    "ast_hash": "f8a023def071df445f2884cd7c2aaf23",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796799876.347397,
+    "seen": 1796800106.660203,
+    "ast_hash": "6407f49c9415dbe8e585758a31cc73f1",
+    "semantic_hash": ""
+  },
+  "commands/cicd/deploy-strategy.md": {
+    "mtime": 1796799876.3483973,
+    "seen": 1796800106.6602046,
+    "ast_hash": "f4f535a431ba91f3777834eb612ace35",
+    "semantic_hash": ""
+  },
+  "commands/cicd/pipeline-new.md": {
+    "mtime": 1796799876.3483973,
+    "seen": 1796800106.6602058,
+    "ast_hash": "a19e50ad6cceef91968676c5f7597e5f",
+    "semantic_hash": ""
+  },
+  "commands/cicd/pr-review.md": {
+    "mtime": 1796799876.3483973,
+    "seen": 1796800106.660207,
+    "ast_hash": "97e86855b3b5deadf3d3ada8a6736dcc",
+    "semantic_hash": ""
+  },
+  "commands/cicd/ship.md": {
+    "mtime": 1796799876.3483973,
+    "seen": 1796800106.6602085,
+    "ast_hash": "bd71d96fe2c71cb7f4f641e8f084ac0a",
+    "semantic_hash": ""
+  },
+  "commands/hello.md": {
+    "mtime": 1796799876.3483973,
+    "seen": 1796800106.66021,
+    "ast_hash": "0d740a70e19c0e3bae90561932dd5c93",
+    "semantic_hash": ""
+  },
+  "commands/hooks/mcp-setup.md": {
+    "mtime": 1796799876.3493972,
+    "seen": 1796800106.6602116,
+    "ast_hash": "8b8b75ef117bc80921b0eed4de371c4b",
+    "semantic_hash": ""
+  },
+  "commands/incident/postmortem.md": {
+    "mtime": 1796799876.3493972,
+    "seen": 1796800106.660213,
+    "ast_hash": "54c037b2769125d30ab90122ba8e89ec",
+    "semantic_hash": ""
+  },
+  "commands/install.md": {
+    "mtime": 1796799876.3493972,
+    "seen": 1796800106.6602142,
+    "ast_hash": "698eeb9736acd2511514b1403bcbf588",
+    "semantic_hash": ""
+  },
+  "commands/k8s/deploy.md": {
+    "mtime": 1796799876.3493972,
+    "seen": 1796800106.6602156,
+    "ast_hash": "ad01cb4ca354528063e4a024454447c9",
+    "semantic_hash": ""
+  },
+  "commands/k8s/manifest-validate.md": {
+    "mtime": 1796799876.3493972,
+    "seen": 1796800106.660217,
+    "ast_hash": "df1fef1f4bee5f67513fa0c933fd6e28",
+    "semantic_hash": ""
+  },
+  "commands/k8s/troubleshoot.md": {
+    "mtime": 1796799876.3493972,
+    "seen": 1796800106.6602187,
+    "ast_hash": "fb3ba6689dd9f19b96e5ad7ef0183913",
+    "semantic_hash": ""
+  },
+  "commands/observability/alert-new.md": {
+    "mtime": 1796799876.3503973,
+    "seen": 1796800106.6602201,
+    "ast_hash": "dadab34f5a73c14c93a7909e90b0759a",
+    "semantic_hash": ""
+  },
+  "commands/observability/slo-define.md": {
+    "mtime": 1796799876.3503973,
+    "seen": 1796800106.6602213,
+    "ast_hash": "04fb668f7ee7a3c16f176fee04aea54f",
+    "semantic_hash": ""
+  },
+  "commands/terraform/apply.md": {
+    "mtime": 1796799876.3503973,
+    "seen": 1796800106.660223,
+    "ast_hash": "94490ccb7138b59a31e6560ce44772d0",
+    "semantic_hash": ""
+  },
+  "commands/terraform/cloud-cost.md": {
+    "mtime": 1796799876.3503973,
+    "seen": 1796800106.6602254,
+    "ast_hash": "be74ff1a45d51a5312d60e5d3d56ad0d",
+    "semantic_hash": ""
+  },
+  "commands/terraform/plan-review.md": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.660227,
+    "ast_hash": "2ecba21fb8443099a2c8f9b7d546851c",
+    "semantic_hash": ""
+  },
+  "commands/update.md": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6602283,
+    "ast_hash": "275bfe76f9a6dea1fa217ab42448d23c",
+    "semantic_hash": ""
+  },
+  "rules/git.md": {
+    "mtime": 1796799876.3513973,
+    "seen": 1796800106.6602297,
+    "ast_hash": "a1ca0af482be75995d737f640aa66945",
+    "semantic_hash": ""
+  },
+  "skills/convert/SKILL.md": {
+    "mtime": 1796799876.3523974,
+    "seen": 1796800106.6602314,
+    "ast_hash": "78061f1bf5842f60cdad6ac3a29b31a1",
+    "semantic_hash": ""
+  },
+  "skills/docling/SKILL.md": {
+    "mtime": 1796799876.3523974,
+    "seen": 1796800106.6602328,
+    "ast_hash": "1e60667791bbca14c4952201308d3fb8",
+    "semantic_hash": ""
+  },
+  "skills/repo-setup/SKILL.md": {
+    "mtime": 1796799876.3523974,
+    "seen": 1796800106.6602342,
+    "ast_hash": "503ea7f98aab74eae62c70557871c06a",
+    "semantic_hash": ""
+  },
+  "assets/banner.svg": {
+    "mtime": 1796800199.9730263,
+    "seen": 1796800209.9495363,
+    "ast_hash": "f95fb67a9a80ea9bfa0c2a8e782e002c",
+    "semantic_hash": ""
+  },
+  "assets/components.svg": {
+    "mtime": 1796800199.9730263,
+    "seen": 1796800209.949538,
+    "ast_hash": "c3d81c0a7480fe580ee5f5328531277a",
+    "semantic_hash": ""
+  },
+  ".claude/settings.json": {
+    "mtime": 1796800210.2204587,
+    "seen": 1796800216.609725,
+    "ast_hash": "646b4181ebd2916a103b28e4842cc938",
+    "semantic_hash": ""
+  }
+}
